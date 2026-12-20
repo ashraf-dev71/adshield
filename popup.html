@@ -14,7 +14,7 @@
   .stats { display: flex; gap: 10px; padding: 6px 18px 12px; }
   .stat { flex: 1; background: #131e33; border: 1px solid #22355a;
           border-radius: 12px; padding: 10px; text-align: center; }
-  .stat b { font-size: 20px; display: block; color: #63b3ed; }
+  .stat b { font-size: 20px; display: block; color: #2dd4bf; }
   .stat span { font-size: 11px; color: #93a7c9; }
   .row { display: flex; align-items: center; justify-content: space-between;
          gap: 12px; padding: 11px 18px; border-top: 1px solid #1a2947; }
@@ -26,12 +26,12 @@
            background: #2d3d5c; transition: .18s; cursor: pointer; }
   .track:before { content: ""; position: absolute; width: 20px; height: 20px;
            border-radius: 50%; left: 3px; top: 3px; background: #cbd5e0; transition: .18s; }
-  .switch input:checked + .track { background: #2b6cb0; }
+  .switch input:checked + .track { background: linear-gradient(90deg,#22d3ee,#ec4899); }
   .switch input:checked + .track:before { transform: translateX(20px); background: #fff; }
   .site { padding: 12px 18px 16px; border-top: 1px solid #1a2947; }
   .site .host { font-weight: 600; word-break: break-all; }
   button { width: 100%; margin-top: 9px; padding: 10px; border-radius: 10px;
-           border: 1px solid #2b6cb0; background: #16263f; color: #bee3f8;
+           border: 1px solid #155e75; background: #16263f; color: #a5f3fc;
            font: 600 13px system-ui, sans-serif; cursor: pointer; }
   button:hover { background: #1c3255; }
   .note { padding: 0 18px 15px; font-size: 12px; color: #93a7c9; line-height: 1.45; }

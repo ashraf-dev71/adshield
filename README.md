@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.svg" width="96" height="96" alt="AdShield Aurora AD-Block icon"></p>
+
 # AdShield — Hidden Ad & Redirect Blocker v1.0.4
 
 Chrome extension (Manifest V3) that blocks the hidden-ad trick: you click
