@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdShield</title>
+<style>
+  * { box-sizing: border-box; }
+  body { width: 320px; margin: 0; font: 14px system-ui, sans-serif;
+         background: #0b1220; color: #e8f0ff; }
+  header { padding: 16px 18px 10px; display: flex; align-items: center; gap: 10px; }
+  header img { width: 34px; height: 34px; }
+  h1 { font-size: 18px; margin: 0; }
+  .sub { color: #93a7c9; font-size: 12px; margin-top: 2px; }
+  .stats { display: flex; gap: 10px; padding: 6px 18px 12px; }
+  .stat { flex: 1; background: #131e33; border: 1px solid #22355a;
+          border-radius: 12px; padding: 10px; text-align: center; }
+  .stat b { font-size: 20px; display: block; color: #63b3ed; }
+  .stat span { font-size: 11px; color: #93a7c9; }
+  .row { display: flex; align-items: center; justify-content: space-between;
+         gap: 12px; padding: 11px 18px; border-top: 1px solid #1a2947; }
+  .row .label { font-weight: 600; }
+  .row .hint { font-size: 12px; color: #93a7c9; margin-top: 2px; line-height: 1.35; }
+  .switch { position: relative; width: 46px; height: 26px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .track { position: absolute; inset: 0; border-radius: 999px;
+           background: #2d3d5c; transition: .18s; cursor: pointer; }
+  .track:before { content: ""; position: absolute; width: 20px; height: 20px;
+           border-radius: 50%; left: 3px; top: 3px; background: #cbd5e0; transition: .18s; }
+  .switch input:checked + .track { background: #2b6cb0; }
+  .switch input:checked + .track:before { transform: translateX(20px); background: #fff; }
+  .site { padding: 12px 18px 16px; border-top: 1px solid #1a2947; }
+  .site .host { font-weight: 600; word-break: break-all; }
+  button { width: 100%; margin-top: 9px; padding: 10px; border-radius: 10px;
+           border: 1px solid #2b6cb0; background: #16263f; color: #bee3f8;
+           font: 600 13px system-ui, sans-serif; cursor: pointer; }
+  button:hover { background: #1c3255; }
+  .note { padding: 0 18px 15px; font-size: 12px; color: #93a7c9; line-height: 1.45; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="">
+  <div>
+    <h1>AdShield</h1>
+    <div class="sub">Hidden ads &amp; redirect blocker</div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b id="tabCount">0</b><span>blocked on this tab*</span></div>
+  <div class="stat"><b id="totalCount">0</b><span>blocked in total*</span></div>
+</div>
+
+<div id="toggles"></div>
+
+<div class="site">
+  <div>Current site: <span class="host" id="host">—</span></div>
+  <button id="whitelistBtn" type="button">Pause AdShield on this site</button>
+</div>
+<p class="note">Created by <b>Ashraf Hosen Jubaed</b> · github.com/ashraf-dev71</p>
+<p class="note">*Counts cover popups, hidden overlays and ad frames caught in the
+page. Network-level ad requests are blocked silently by Chrome and are not
+counted here. Reload the page after changing a switch.</p>
+
+<script src="popup.js"></script>
+</body>
+</html>

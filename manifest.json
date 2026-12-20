@@ -1,0 +1,72 @@
+{
+  "action": {
+    "default_icon": {
+      "16": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    },
+    "default_popup": "popup.html",
+    "default_title": "AdShield"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "core.js",
+        "inject.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "core-isolated.js",
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "enabled": true,
+        "id": "adshield_rules",
+        "path": "rules.json"
+      }
+    ]
+  },
+  "description": "Blocks hidden ads, invisible click-trap overlays, popunders and click redirects. Network ad blocking + overlay killer + popup guard.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "manifest_version": 3,
+  "name": "AdShield \u2014 Hidden Ad & Redirect Blocker",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "tabs"
+  ],
+  "short_name": "AdShield",
+  "version": "1.0.3",
+  "author": "Ashraf Hosen Jubaed (ashraf-dev71)",
+  "homepage_url": "https://github.com/ashraf-dev71/adshield"
+}
