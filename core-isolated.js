@@ -156,6 +156,26 @@
   }
 
 
+
+  /* Download-gateway / shortlink transit domains (Nexaflox/fifadekho
+     seen live in the myflixbd download chain, 2026-12-20). These are
+     NOT blocked going forward — the user needs them to reach the file —
+     but Back should skip them instead of reloading their ads. */
+  var TRANSIT_DOMAINS = [
+    'fifadekho.com','ouo.io','ouo.press','linkvertise.com','adf.ly',
+    'shrinkme.io','shrinkearn.com','exe.io','fc.lc','bc.vc','shorte.st',
+    'gplinks.co','gplinks.in','droplink.co','link1s.com','za.gl',
+    'short.am','mboost.me','boost.ink','sub2unlock.com','rekonise.com'
+  ];
+  function isTransitUrl(url) {
+    var host = hostOf(url);
+    if (!host) return false;
+    for (var i = 0; i < TRANSIT_DOMAINS.length; i++) {
+      if (hostMatches(host, TRANSIT_DOMAINS[i])) return true;
+    }
+    return false;
+  }
+
   /* Back-button history trap (seen live on myflixbd.to, 2026-12-20):
      on load the page replaceState()s to a random /#!/Token hash, then
      pushState()s the clean URL back. Pressing Back lands on the token
@@ -226,6 +246,7 @@
     hostOf: hostOf, isAdDomain: isAdDomain, isAdUrl: isAdUrl,
     siteKey: siteKey, isSameSite: isSameSite, isWhitelisted: isWhitelisted,
     overlayScore: overlayScore, popupDecision: popupDecision,
-    historyDecision: historyDecision, isHashTokenUrl: isHashTokenUrl
+    historyDecision: historyDecision, isHashTokenUrl: isHashTokenUrl,
+    TRANSIT_DOMAINS: TRANSIT_DOMAINS, isTransitUrl: isTransitUrl
   };
 })(typeof window !== 'undefined' ? window : globalThis);

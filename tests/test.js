@@ -240,6 +240,13 @@ ok('gesture push allowed', C.historyDecision({ ...trapBase, method: 'push', hasU
 ok('clean-url replace on load allowed', C.historyDecision({ ...trapBase, method: 'replace',
   targetUrl: 'https://example.com/page', currentUrl: 'https://example.com/page?utm=x' }).allow);
 
+
+/* ---- download-gateway transit (back-skip only, never forward-block) ---- */
+ok('fifadekho is transit', C.isTransitUrl('https://fifadekho.com/20h1gbh1/'));
+ok('fifadekho not ad-blocked forward', !C.isAdUrl('https://fifadekho.com/20h1gbh1/'));
+ok('myflixbd not transit', !C.isTransitUrl('https://myflixbd.to/movie/x/'));
+ok('ouo transit', C.isTransitUrl('https://ouo.io/abc123'));
+
 console.log('\n' + pass + '/' + (pass + fail) + ' passed' +
   (fail ? ' — FAILURES: ' + failures.join(', ') : ''));
 process.exit(fail ? 1 : 0);

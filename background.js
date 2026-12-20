@@ -59,26 +59,50 @@ chrome.tabs.onUpdated.addListener(function (tabId, info) {
   }
 });
 
-/* Back-button ad skip: if Back/Forward lands on a known ad/redirect
-   domain already sitting in the tab history, step back again so the
-   user does not land on the ad page. Capped to avoid loops. */
+/* Back-button ad/transit skip: download chains hop through gateway
+   sites (myflixbd -> fifadekho/Nexaflox -> file host). Pressing Back
+   used to reload every gateway and its ads. Now Back landing on a
+   known ad domain, a known download gateway, or a page that was only
+   a quick cross-site hop in a chain steps back again. Capped. */
 try { importScripts('core.js'); } catch (e) { /* core optional here */ }
 var backSkips = {};
+var tabTrail = {};   // tabId -> {url, host, at, chain}
+var transitUrls = {}; // tabId -> {url: true}
 if (chrome.webNavigation && chrome.webNavigation.onCommitted) {
   chrome.webNavigation.onCommitted.addListener(async function (details) {
     if (details.frameId !== 0) return;
+    var Core = (typeof AdShieldCore !== 'undefined') ? AdShieldCore : null;
+    if (!Core) return;
     var quals = details.transitionQualifiers || [];
+    var host = Core.hostOf(details.url);
     if (quals.indexOf('forward_back') < 0) {
       backSkips[details.tabId] = 0;
+      var prev = tabTrail[details.tabId];
+      var now = Date.now();
+      var chain = 0;
+      if (prev && prev.host && host && prev.host !== host && now - prev.at < 25000) {
+        chain = (prev.chain || 0) + 1;
+        /* Second quick cross-site hop in a row: the page we just left
+           was a transit gateway, remember it for Back-skip. A single
+           quick hop (search result click) is never marked. */
+        if (chain >= 2) {
+          transitUrls[details.tabId] = transitUrls[details.tabId] || {};
+          transitUrls[details.tabId][prev.url] = true;
+        }
+      }
+      tabTrail[details.tabId] = { url: details.url, host: host, at: now, chain: chain };
       return;
     }
-    var Core = (typeof AdShieldCore !== 'undefined') ? AdShieldCore : null;
-    if (!Core || !Core.isAdUrl(details.url)) return;
+    var marked = transitUrls[details.tabId] && transitUrls[details.tabId][details.url];
+    if (!marked && !Core.isAdUrl(details.url) && !Core.isTransitUrl(details.url)) return;
     var items = await chrome.storage.sync.get(DEFAULTS);
-    if (!items.enabled || Core.isWhitelisted(Core.hostOf(details.url), items.whitelist)) return;
+    if (!items.enabled || Core.isWhitelisted(host, items.whitelist)) return;
     backSkips[details.tabId] = (backSkips[details.tabId] || 0) + 1;
-    if (backSkips[details.tabId] > 5) return;
+    if (backSkips[details.tabId] > 8) return;
     try { await chrome.tabs.goBack(details.tabId); } catch (e) { /* no earlier entry */ }
+  });
+  chrome.tabs.onRemoved.addListener(function (tabId) {
+    delete tabTrail[tabId]; delete transitUrls[tabId]; delete backSkips[tabId];
   });
 }
 

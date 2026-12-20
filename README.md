@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.7-22d3ee" alt="Version 1.0.7">
+  <img src="https://img.shields.io/badge/version-1.0.8-22d3ee" alt="Version 1.0.8">
   <img src="https://img.shields.io/badge/Manifest-V3-3b82f6" alt="Manifest V3">
   <img src="https://img.shields.io/badge/Chrome-extension-34d399" alt="Chrome extension">
   <img src="https://img.shields.io/badge/tests-75%2F75%20passing-a855f7" alt="Tests 75/75 passing">
@@ -141,6 +141,10 @@ test-driven in a real Chrome against a demo click-trap page and a fake
 anime-player page before publishing.
 
 ## Changelog
+
+### v1.0.8 — 2026-12-20
+
+- **Download-chain Back skip**: Back landing on a download gateway/shortlink page (e.g. Nexaflox/fifadekho in the myflixbd chain) or a quick cross-site transit hop now steps back again instead of reloading the gateway and its ads. Gateways are never blocked going forward.
 
 ### v1.0.7 — 2026-12-20
 
