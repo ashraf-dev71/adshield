@@ -61,14 +61,15 @@
     "128": "icons/icon128.png"
   },
   "manifest_version": 3,
-  "name": "AdShield \u2014 Hidden Ad & Redirect Blocker",
+  "name": "AdShield — Hidden Ad & Redirect Blocker",
   "permissions": [
     "storage",
     "declarativeNetRequest",
-    "tabs"
+    "tabs",
+    "webNavigation"
   ],
   "short_name": "AdShield",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "author": "Ashraf Hosen Jubaed (ashraf-dev71)",
   "homepage_url": "https://github.com/ashraf-dev71/adshield"
 }

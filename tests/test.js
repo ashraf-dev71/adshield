@@ -221,6 +221,25 @@ const popads = rules.find(r => r.condition.urlFilter === '||popads.net^');
 ok('popads redirect landing blocked (main_frame)',
    popads && popads.condition.resourceTypes.includes('main_frame'));
 
+
+/* ---- back-button history trap (myflixbd.to pattern) ---- */
+const trapBase = { settings: C.DEFAULTS, hasUserGesture: false, msSincePopstate: null };
+ok('hash-token replace blocked', !C.historyDecision({ ...trapBase, method: 'replace',
+  targetUrl: 'https://myflixbd.to/#!/zWhwKNx3UZ9wN6', currentUrl: 'https://myflixbd.to/' }).allow);
+ok('same-url push blocked', !C.historyDecision({ ...trapBase, method: 'push',
+  targetUrl: 'https://myflixbd.to/', currentUrl: 'https://myflixbd.to/' }).allow);
+ok('popstate re-arm blocked', !C.historyDecision({ ...trapBase, method: 'replace',
+  targetUrl: 'https://myflixbd.to/', currentUrl: 'https://myflixbd.to/#!/zWhwKNx3UZ9wN6',
+  msSincePopstate: 5 }).allow);
+ok('normal SPA push allowed', C.historyDecision({ ...trapBase, method: 'push',
+  targetUrl: 'https://example.com/watch/2', currentUrl: 'https://example.com/watch/1' }).allow);
+ok('hash route name allowed', C.historyDecision({ ...trapBase, method: 'replace',
+  targetUrl: 'https://example.com/#!/dashboard', currentUrl: 'https://example.com/' }).allow);
+ok('gesture push allowed', C.historyDecision({ ...trapBase, method: 'push', hasUserGesture: true,
+  targetUrl: 'https://example.com/', currentUrl: 'https://example.com/' }).allow);
+ok('clean-url replace on load allowed', C.historyDecision({ ...trapBase, method: 'replace',
+  targetUrl: 'https://example.com/page', currentUrl: 'https://example.com/page?utm=x' }).allow);
+
 console.log('\n' + pass + '/' + (pass + fail) + ' passed' +
   (fail ? ' — FAILURES: ' + failures.join(', ') : ''));
 process.exit(fail ? 1 : 0);

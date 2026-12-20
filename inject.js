@@ -153,6 +153,56 @@
     }
   }, true);
 
+
+  /* --- 6. back-button history trap guard ---
+     Ad scripts plant a fake history entry on load (random /#!/token
+     hash + pushState of the clean URL) so pressing Back returns to the
+     same page and their popstate handler can fire an ad. Block the
+     trap entries, block re-arming right after Back, and block a
+     cross-site redirect fired from a popstate handler. */
+  var lastPopstateAt = 0;
+  window.addEventListener('popstate', function () {
+    lastPopstateAt = Date.now();
+  }, true);
+  if (typeof history !== 'undefined') ['pushState', 'replaceState'].forEach(function (method) {
+    var native = history[method];
+    history[method] = function (state, title, url) {
+      if (active() && settings.popupBlocker) {
+        var target = location.href;
+        try { if (url != null) target = new URL(String(url), location.href).href; }
+        catch (e) { return native.apply(history, arguments); }
+        var decision = Core.historyDecision({
+          method: method === 'pushState' ? 'push' : 'replace',
+          targetUrl: target, currentUrl: location.href,
+          hasUserGesture: hasGesture(),
+          msSincePopstate: lastPopstateAt ? Date.now() - lastPopstateAt : null,
+          settings: settings
+        });
+        if (!decision.allow) {
+          report('history-trap');
+          toast('blocked a back-button ad trap');
+          return undefined;
+        }
+      }
+      return native.apply(history, arguments);
+    };
+  });
+  try {
+    if (window.navigation && window.navigation.addEventListener) {
+      window.navigation.addEventListener('navigate', function (e) {
+        if (!active() || !settings.popupBlocker || !settings.strictRedirect) return;
+        if (!lastPopstateAt || Date.now() - lastPopstateAt > 1500) return;
+        if (e.navigationType === 'traverse' || !e.cancelable) return;
+        var dest = e.destination && e.destination.url;
+        if (dest && !Core.isSameSite(dest, location.href)) {
+          e.preventDefault();
+          report('back-redirect');
+          toast('blocked an ad redirect after Back');
+        }
+      });
+    }
+  } catch (e) { /* Navigation API unavailable: other layers still apply */ }
+
   /* --- 5. beforeunload redirect trap ---
      Some pages set location.href from a click handler on the whole
      document. We cannot override location (browser forbids it), but a

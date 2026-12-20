@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.6-22d3ee" alt="Version 1.0.6">
+  <img src="https://img.shields.io/badge/version-1.0.7-22d3ee" alt="Version 1.0.7">
   <img src="https://img.shields.io/badge/Manifest-V3-3b82f6" alt="Manifest V3">
   <img src="https://img.shields.io/badge/Chrome-extension-34d399" alt="Chrome extension">
   <img src="https://img.shields.io/badge/tests-75%2F75%20passing-a855f7" alt="Tests 75/75 passing">
@@ -141,6 +141,10 @@ test-driven in a real Chrome against a demo click-trap page and a fake
 anime-player page before publishing.
 
 ## Changelog
+
+### v1.0.7 — 2026-12-20
+
+- **Back-button ad trap fixed** (reported from myflixbd): history-trap entries (random `#!/token` hash + same-URL push) are blocked, re-arming right after Back is blocked, cross-site redirects fired from a `popstate` handler are blocked, and Back landing on a known ad domain in tab history auto-skips it.
 
 ### v1.0.6 — 2026-12-20
 - **Fixed:** YouTube ad Skip button disappeared — cosmetic hiding was

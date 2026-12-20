@@ -58,4 +58,28 @@ chrome.tabs.onUpdated.addListener(function (tabId, info) {
     chrome.action.setBadgeText({ tabId: tabId, text: '' });
   }
 });
+
+/* Back-button ad skip: if Back/Forward lands on a known ad/redirect
+   domain already sitting in the tab history, step back again so the
+   user does not land on the ad page. Capped to avoid loops. */
+try { importScripts('core.js'); } catch (e) { /* core optional here */ }
+var backSkips = {};
+if (chrome.webNavigation && chrome.webNavigation.onCommitted) {
+  chrome.webNavigation.onCommitted.addListener(async function (details) {
+    if (details.frameId !== 0) return;
+    var quals = details.transitionQualifiers || [];
+    if (quals.indexOf('forward_back') < 0) {
+      backSkips[details.tabId] = 0;
+      return;
+    }
+    var Core = (typeof AdShieldCore !== 'undefined') ? AdShieldCore : null;
+    if (!Core || !Core.isAdUrl(details.url)) return;
+    var items = await chrome.storage.sync.get(DEFAULTS);
+    if (!items.enabled || Core.isWhitelisted(Core.hostOf(details.url), items.whitelist)) return;
+    backSkips[details.tabId] = (backSkips[details.tabId] || 0) + 1;
+    if (backSkips[details.tabId] > 5) return;
+    try { await chrome.tabs.goBack(details.tabId); } catch (e) { /* no earlier entry */ }
+  });
+}
+
 syncRuleset();

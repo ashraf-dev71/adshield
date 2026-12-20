@@ -155,6 +155,47 @@
     return { score: score, kill: score >= threshold, reasons: reasons };
   }
 
+
+  /* Back-button history trap (seen live on myflixbd.to, 2026-12-20):
+     on load the page replaceState()s to a random /#!/Token hash, then
+     pushState()s the clean URL back. Pressing Back lands on the token
+     entry, the page "fixes" the URL, and the user is stuck on the same
+     page (or the popstate handler opens an ad tab). Block the trap
+     entries from being created in the first place. */
+  function isHashTokenUrl(url) {
+    try {
+      var hash = new URL(url).hash;
+      var m = hash.match(/^#!\/([A-Za-z0-9_-]{8,})$/);
+      if (!m) return false;
+      var t = m[1];
+      /* random token = mixed case + digit; a real route name is not */
+      return /[0-9]/.test(t) && /[A-Z]/.test(t) && /[a-z]/.test(t);
+    } catch (e) { return false; }
+  }
+  function stripHash(url) {
+    try { var u = new URL(url); u.hash = ''; return u.href; }
+    catch (e) { return url || ''; }
+  }
+  /* ctx: {method:'push'|'replace', targetUrl, currentUrl,
+     hasUserGesture, msSincePopstate (null if none), settings} */
+  function historyDecision(ctx) {
+    var s = ctx.settings || DEFAULTS;
+    if (!s.enabled || !s.popupBlocker) return { allow: true, reason: 'blocker-off' };
+    if (ctx.hasUserGesture) return { allow: true, reason: 'gesture' };
+    var target = ctx.targetUrl || '', current = ctx.currentUrl || '';
+    if (isHashTokenUrl(target) && !isHashTokenUrl(current)) {
+      return { allow: false, reason: 'hash-token-trap' };
+    }
+    if (ctx.method === 'push' && target && target === current) {
+      return { allow: false, reason: 'same-url-push' };
+    }
+    if (ctx.msSincePopstate != null && ctx.msSincePopstate < 1000 &&
+        stripHash(target) === stripHash(current)) {
+      return { allow: false, reason: 'popstate-rearm' };
+    }
+    return { allow: true, reason: 'allowed' };
+  }
+
   /* Decide a window.open() call.
      ctx: {url, pageUrl, settings, hasUserGesture, msSinceLastOpen, opensThisSecond}
      Returns {allow, reason}. */
@@ -184,6 +225,7 @@
     DEFAULTS: DEFAULTS, AD_DOMAINS: AD_DOMAINS, AD_URL_PATTERNS: AD_URL_PATTERNS,
     hostOf: hostOf, isAdDomain: isAdDomain, isAdUrl: isAdUrl,
     siteKey: siteKey, isSameSite: isSameSite, isWhitelisted: isWhitelisted,
-    overlayScore: overlayScore, popupDecision: popupDecision
+    overlayScore: overlayScore, popupDecision: popupDecision,
+    historyDecision: historyDecision, isHashTokenUrl: isHashTokenUrl
   };
 })(typeof window !== 'undefined' ? window : globalThis);
