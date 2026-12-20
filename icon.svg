@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#0b1220"/><path d="M64 14 L104 30 V62 C104 90 86 106 64 116 C42 106 24 90 24 62 V30 Z" fill="#2b6cb0"/><path d="M44 66 L58 80 L86 48" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+<rect width="128" height="128" rx="28" fill="#0a0f1e"/>
+<path d="M64 8 L108 25 V60 C108 92 89 110 64 121 C39 110 20 92 20 60 V25 Z" fill="url(#g)"/>
+<text x="64" y="76" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="900" fill="#07101f" text-anchor="middle">AD</text>
+<path d="M34 94 L94 34" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+</svg>
