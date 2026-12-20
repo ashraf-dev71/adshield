@@ -89,6 +89,9 @@ const invisibleFrameTrap = { coverage: 1, opacity: 0, zIndex: 2147483647, positi
   externalLink: true, cursorPointer: true, tagName: 'IFRAME',
   hasInteractiveChild: false, hasFrameChild: false, hasSvgChild: false, labelText: 'video player' };
 ok('invisible iframe trap still killed', C.overlayScore(invisibleFrameTrap, false).kill);
+const contentSrc = fs.readFileSync(path.join(root, 'content.js'), 'utf8');
+ok('cosmetic never hides YouTube skip container',
+  !contentSrc.includes("'.ytp-ad-module'") && !contentSrc.includes("'.video-ads'"));
 
 /* ---- popup decisions: every toggle combination ---- */
 const S = Object.assign({}, C.DEFAULTS);

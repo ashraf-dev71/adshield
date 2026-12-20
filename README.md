@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.5-22d3ee" alt="Version 1.0.5">
+  <img src="https://img.shields.io/badge/version-1.0.6-22d3ee" alt="Version 1.0.6">
   <img src="https://img.shields.io/badge/Manifest-V3-3b82f6" alt="Manifest V3">
   <img src="https://img.shields.io/badge/Chrome-extension-34d399" alt="Chrome extension">
-  <img src="https://img.shields.io/badge/tests-74%2F74%20passing-a855f7" alt="Tests 74/74 passing">
+  <img src="https://img.shields.io/badge/tests-75%2F75%20passing-a855f7" alt="Tests 75/75 passing">
   <img src="https://img.shields.io/badge/license-MIT-ec4899" alt="MIT License">
   <img src="https://img.shields.io/badge/made%20in-Bangladesh-006a4e" alt="Made in Bangladesh">
 </p>
@@ -133,7 +133,7 @@ container, or play-button overlay is **never** removed.
 node tests/test.js
 ```
 
-74 checks: ad-URL detection, overlay scoring (click-trap killed; modal,
+75 checks: ad-URL detection, overlay scoring (click-trap killed; modal,
 cookie bar, video player, play overlay and lightbox kept), every
 popup-toggle combination, DNR rule matching, manifest/icon validity,
 and `inject.js` behaviour against a stubbed page. Releases are also
@@ -141,6 +141,11 @@ test-driven in a real Chrome against a demo click-trap page and a fake
 anime-player page before publishing.
 
 ## Changelog
+
+### v1.0.6 — 2026-12-20
+- **Fixed:** YouTube ad Skip button disappeared — cosmetic hiding was
+  removing `.ytp-ad-module`/`.video-ads`, which contain the Skip button.
+  Those selectors are gone; feed ad slots are still hidden.
 
 ### v1.0.5 — 2026-12-20
 - **Fixed:** anime-site video player was being removed by the overlay

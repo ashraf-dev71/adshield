@@ -40,7 +40,9 @@
     '[class*="banner-ad" i]', '[id*="ad-banner" i]', '[class*="advertisement" i]',
     '[id*="advertisement" i]', '[data-ad-slot]', '[data-ad-client]',
     '[aria-label="Advertisement" i]', '[aria-label="Ads" i]',
-    '.ytp-ad-module', '.video-ads', 'ytd-ad-slot-renderer',
+    /* NOTE: never hide .ytp-ad-module/.video-ads — YouTube's Skip
+       button lives inside them (v1.0.5 bug: ad played, no Skip). */
+    'ytd-ad-slot-renderer',
     'ytd-promoted-sparkles-web-renderer', 'ytd-display-ad-renderer',
     'ytd-in-feed-ad-layout-renderer', 'ytd-banner-promo-renderer',
     '[class*="sponsored-content" i]', '[class*="native-ad" i]',
