@@ -1,6 +1,6 @@
 <p align="center"><img src="icon.svg" width="96" height="96" alt="AdShield Aurora AD-Block icon"></p>
 
-# AdShield — Hidden Ad & Redirect Blocker v1.0.4
+# AdShield — Hidden Ad & Redirect Blocker v1.0.5
 
 Chrome extension (Manifest V3) that blocks the hidden-ad trick: you click
 the content, an invisible layer steals the click, and you land on another
@@ -27,7 +27,7 @@ website.
 
 ## Install (PC Chrome)
 
-1. Download the ZIP from GitHub (**Code → Download ZIP**) and unzip it — or unzip `AdShield-v1.0.4.zip`.
+1. Download the ZIP from GitHub (**Code → Download ZIP**) and unzip it — or unzip `AdShield-v1.0.5.zip`.
 2. Open `chrome://extensions` in Chrome.
 3. Turn on **Developer mode** (top-right).
 4. Click **Load unpacked** and choose the unzipped folder (the one containing `manifest.json`).

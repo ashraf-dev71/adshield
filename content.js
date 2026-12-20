@@ -91,7 +91,13 @@
       hasInteractiveChild: !!(el.querySelector &&
         el.querySelector('button,input,select,textarea,[role="button"]')),
       hasMediaChild: !!(el.querySelector &&
-        el.querySelector('img,video,canvas,picture'))
+        el.querySelector('img,video,canvas,picture')),
+      hasFrameChild: !!(el.querySelector &&
+        el.querySelector('iframe,embed,object,video')),
+      hasSvgChild: !!(el.querySelector && el.querySelector('svg')),
+      labelText: ((el.getAttribute && (el.getAttribute('aria-label') || '')) +
+        ' ' + (el.title || '') + ' ' + (el.id || '') + ' ' +
+        (typeof el.className === 'string' ? el.className : ''))
     };
   }
 

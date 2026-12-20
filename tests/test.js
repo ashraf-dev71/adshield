@@ -67,6 +67,28 @@ const noPointer = Object.assign({}, trap, { pointerEvents: 'none' });
 ok('pointer-events:none layer kept', !C.overlayScore(noPointer, false).kill);
 const staticEl = Object.assign({}, trap, { position: 'static' });
 ok('static element kept', !C.overlayScore(staticEl, false).kill);
+/* v1.0.5 regression: anime-site player must survive */
+const playerFrame = { coverage: 0.65, opacity: 1, zIndex: 10, position: 'absolute',
+  textLength: 0, hasVisibleBackground: false, pointerEvents: 'auto',
+  externalLink: false, cursorPointer: false, tagName: 'IFRAME',
+  hasInteractiveChild: false, hasFrameChild: false, hasSvgChild: false, labelText: '' };
+ok('visible player iframe kept', !C.overlayScore(playerFrame, false).kill);
+ok('visible player iframe kept aggressive', !C.overlayScore(playerFrame, true).kill);
+const playerWrap = { coverage: 0.9, opacity: 1, zIndex: 100, position: 'absolute',
+  textLength: 0, hasVisibleBackground: false, pointerEvents: 'auto',
+  externalLink: false, cursorPointer: true, tagName: 'DIV',
+  hasInteractiveChild: false, hasFrameChild: true, hasSvgChild: false, labelText: 'player-wrap' };
+ok('player container kept', !C.overlayScore(playerWrap, false).kill);
+const playOverlay = { coverage: 0.9, opacity: 1, zIndex: 1000, position: 'absolute',
+  textLength: 0, hasVisibleBackground: false, pointerEvents: 'auto',
+  externalLink: false, cursorPointer: true, tagName: 'DIV',
+  hasInteractiveChild: false, hasFrameChild: false, hasSvgChild: true, labelText: 'jw-display-icon-container' };
+ok('play-button overlay kept', !C.overlayScore(playOverlay, false).kill);
+const invisibleFrameTrap = { coverage: 1, opacity: 0, zIndex: 2147483647, position: 'fixed',
+  textLength: 0, hasVisibleBackground: false, pointerEvents: 'auto',
+  externalLink: true, cursorPointer: true, tagName: 'IFRAME',
+  hasInteractiveChild: false, hasFrameChild: false, hasSvgChild: false, labelText: 'video player' };
+ok('invisible iframe trap still killed', C.overlayScore(invisibleFrameTrap, false).kill);
 
 /* ---- popup decisions: every toggle combination ---- */
 const S = Object.assign({}, C.DEFAULTS);

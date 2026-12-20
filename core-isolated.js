@@ -136,6 +136,18 @@
     if (m.hasMediaChild && m.opacity > 0.9) {
       score -= 35; reasons.push('visible-media-panel');
     }
+    /* A visible video-player iframe / embed is content, not a trap.
+       Ad iframes are already removed by the ad-URL check; a visible
+       frame or a container holding one must never be killed here —
+       that was the v1.0.4 bug that ate anime-site players. */
+    if (m.opacity > 0.05 && (m.tagName === 'IFRAME' || m.hasFrameChild)) {
+      return { score: 0, kill: false, reasons: ['visible-player-frame'] };
+    }
+    /* Visible play-button overlay over a player (svg icon / play label). */
+    if (m.opacity > 0.05 && (m.hasSvgChild ||
+        /play|player|video|jwplayer|plyr|vjs/i.test(m.labelText || ''))) {
+      score -= 60; reasons.push('visible-play-overlay');
+    }
     if (m.opacity > 0.9 && m.hasVisibleBackground && m.textLength >= 40) {
       score -= 30; reasons.push('visible-content-panel');
     }
