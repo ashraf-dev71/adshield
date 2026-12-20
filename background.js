@@ -6,8 +6,7 @@
 
 var DEFAULTS = {
   enabled: true, overlayKiller: true, popupBlocker: true,
-  strictRedirect: true, cosmetic: true, aggressive: false,
-  liteMode: false, whitelist: []
+  strictRedirect: true, cosmetic: true, aggressive: false, whitelist: []
 };
 var tabCounts = {};
 

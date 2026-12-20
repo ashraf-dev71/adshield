@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.0-22d3ee" alt="Version 1.1.0">
+  <img src="https://img.shields.io/badge/version-1.0.6-22d3ee" alt="Version 1.0.6">
   <img src="https://img.shields.io/badge/Manifest-V3-3b82f6" alt="Manifest V3">
   <img src="https://img.shields.io/badge/Chrome-extension-34d399" alt="Chrome extension">
-  <img src="https://img.shields.io/badge/tests-80%2F80%20passing-a855f7" alt="Tests 80/80 passing">
+  <img src="https://img.shields.io/badge/tests-75%2F75%20passing-a855f7" alt="Tests 75/75 passing">
   <img src="https://img.shields.io/badge/license-MIT-ec4899" alt="MIT License">
   <img src="https://img.shields.io/badge/made%20in-Bangladesh-006a4e" alt="Made in Bangladesh">
 </p>
@@ -42,7 +42,6 @@ real button underneath.
 | 🚫 **Popup & redirect guard** | `window.open` popunders (including the `about:blank` shell trick), synthetic clicks on hidden ad links, and hidden form redirects are stopped. **Strict mode** (default ON) blocks cross-site popups even on a real click — that is exactly how click-redirect ads work |
 | 🎨 **Cosmetic hiding** | Visible banners, ad slots and sponsored blocks are hidden (Google ads, Taboola/Outbrain, YouTube ad slots, …) |
 | ⏸️ **Per-site pause** | Whitelist any site from the popup when you want AdShield off there |
-| 🪶 **Lite mode (old PC)** | Built for very old PCs (e.g. HP Pavilion g4, AMD A4): slower background scans, lazy-load off-screen images, pause muted background videos, no glass-blur effects, YouTube quality capped at 480p so video plays smoothly instead of stuttering |
 | 🔢 **Blocked counter** | Toolbar badge shows how many popups/overlays/frames were caught on the tab |
 
 ## Install (PC Chrome)
@@ -72,7 +71,6 @@ Your settings are preserved.
 | Popup & redirect guard | ON | Popunders / hidden redirect links |
 | Strict redirect mode | ON | Block cross-site popups even on a real click. If a site's login/payment popup stops working, turn this off or pause AdShield on that site |
 | Hide visible ads | ON | Banners and ad slots |
-| Lite mode (old PC) | OFF | Old/low-power PCs: scan throttle 700ms→2000ms, lazy images, background-video pause, backdrop-blur off, YouTube capped at 480p. Protection stays on |
 | Aggressive mode | OFF | Lower overlay threshold, sticky/floating ads, anti-adblock walls. May hide a real dialog on some sites |
 | Pause on this site | — | Whitelist for the current site |
 
@@ -135,7 +133,7 @@ container, or play-button overlay is **never** removed.
 node tests/test.js
 ```
 
-80 checks: ad-URL detection, overlay scoring (click-trap killed; modal,
+75 checks: ad-URL detection, overlay scoring (click-trap killed; modal,
 cookie bar, video player, play overlay and lightbox kept), every
 popup-toggle combination, DNR rule matching, manifest/icon validity,
 and `inject.js` behaviour against a stubbed page. Releases are also
@@ -143,15 +141,6 @@ test-driven in a real Chrome against a demo click-trap page and a fake
 anime-player page before publishing.
 
 ## Changelog
-
-### v1.1.0 — 2026-12-20
-- **Lite mode (old PC)** for very old hardware (HP Pavilion g4 / AMD A4):
-  background scan throttle 700ms→2000ms with a candidate cap, no
-  scroll-triggered scans, off-screen images lazy-loaded, muted looping
-  background videos paused, non-main videos preload=none, glass
-  backdrop-blur disabled, ad-domain prefetch/prerender removed, and
-  YouTube playback capped at 480p (720p+ VP9/AV1 software decoding is
-  what makes old CPUs stutter).
 
 ### v1.0.6 — 2026-12-20
 - **Fixed:** YouTube ad Skip button disappeared — cosmetic hiding was

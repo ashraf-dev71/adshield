@@ -153,25 +153,6 @@
     }
   }, true);
 
-  /* --- Lite mode: cap YouTube quality at 480p on old PCs.
-     720p+ VP9/AV1 software decoding is what makes an AMD A4 stutter;
-     480p plays smoothly. Uses YouTube's own player API, no spoofing. */
-  setInterval(function () {
-    try {
-      if (!active() || !settings.liteMode) return;
-      if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
-      var player = document.getElementById('movie_player');
-      if (player && player.setPlaybackQualityRange &&
-          player.getPlaybackQuality) {
-        var q = player.getPlaybackQuality();
-        if (['hd720','hd1080','hd1440','hd2160','highres'].indexOf(q) >= 0) {
-          player.setPlaybackQualityRange('tiny', 'large');
-          player.setPlaybackQuality('large');
-        }
-      }
-    } catch (e) {}
-  }, 3000);
-
   /* --- 5. beforeunload redirect trap ---
      Some pages set location.href from a click handler on the whole
      document. We cannot override location (browser forbids it), but a

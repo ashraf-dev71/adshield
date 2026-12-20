@@ -52,16 +52,11 @@
   var styleEl = null;
   function applyCosmetic() {
     if (styleEl) { styleEl.remove(); styleEl = null; }
-    if (!active() || (!settings.cosmetic && !settings.liteMode)) return;
+    if (!active() || !settings.cosmetic) return;
     styleEl = document.createElement('style');
     styleEl.id = 'adshield-cosmetic';
-    var css = settings.cosmetic ? COSMETIC_SELECTORS.join(',\n') +
-      ' { display:none !important; visibility:hidden !important; }' : '';
-    if (settings.liteMode) {
-      /* Glass blur is brutal on old integrated GPUs. */
-      css += '\n* { backdrop-filter:none !important;' +
-        ' -webkit-backdrop-filter:none !important; }';
-    }
+    var css = COSMETIC_SELECTORS.join(',\n') +
+      ' { display:none !important; visibility:hidden !important; }';
     if (settings.aggressive) {
       css += '\n[class*="sticky-ad" i],[class*="ad-sticky" i],' +
         '[id*="sticky-ad" i],[class*="floating-ad" i],' +
@@ -108,31 +103,6 @@
     };
   }
 
-  /* Old-PC helpers (Lite mode): defer off-screen images, stop muted
-     looping background videos (hero/ad loops) eating CPU. The main
-     player (controls, not muted-loop) is never touched. */
-  function litePageTweaks() {
-    var vh = window.innerHeight;
-    document.querySelectorAll('img:not([loading])').forEach(function (img) {
-      try {
-        if (img.getBoundingClientRect().top > vh) {
-          img.loading = 'lazy'; img.decoding = 'async';
-        }
-      } catch (e) {}
-    });
-    document.querySelectorAll('video').forEach(function (v) {
-      try {
-        if (!v.controls && v.preload !== 'none') v.preload = 'none';
-        if (v.autoplay && v.loop && v.muted && !v.controls &&
-            !v.dataset.adshieldPaused) {
-          v.dataset.adshieldPaused = '1';
-          v.removeAttribute('autoplay');
-          if (!v.paused) v.pause();
-        }
-      } catch (e) {}
-    });
-  }
-
   function scan(root) {
     if (!active() || !document.body) return;
     var killed = 0;
@@ -145,16 +115,6 @@
       if (Core.isAdUrl(src)) { f.remove(); killed++; }
     });
 
-    /* Wasteful prefetch/prerender to ad domains: pure CPU/network cost. */
-    document.querySelectorAll(
-      'link[rel="prefetch"],link[rel="prerender"],link[rel="preconnect"]'
-    ).forEach(function (l) {
-      var href = l.getAttribute('href') || '';
-      if (href && Core.isAdUrl(href)) { l.remove(); killed++; }
-    });
-
-    if (settings.liteMode) litePageTweaks();
-
     if (settings.overlayKiller) {
       var candidates = document.body.querySelectorAll(
         'div,section,aside,a,iframe,span');
@@ -162,13 +122,10 @@
          every node with getComputedStyle is the expensive part, so
          pre-filter by size first. */
       var vw = window.innerWidth, vh = window.innerHeight;
-      var checked = 0, cap = settings.liteMode ? 250 : 2000;
       candidates.forEach(function (el) {
-        if (checked >= cap) return;
         if (el.id === 'adshield-cosmetic') return;
         var r = el.getBoundingClientRect();
         if (r.width < vw * 0.5 || r.height < vh * 0.35) return;
-        checked++;
         var verdict = Core.overlayScore(metricsOf(el), settings.aggressive);
         if (verdict.kill) { el.remove(); killed++; }
       });
@@ -182,7 +139,7 @@
   function queueScan() {
     if (scanQueued) return;
     scanQueued = true;
-    var wait = Math.max(0, (settings.liteMode ? 2000 : 700) - (Date.now() - lastScanAt));
+    var wait = Math.max(0, 700 - (Date.now() - lastScanAt));
     setTimeout(function () {
       requestAnimationFrame(function () {
         scanQueued = false;
@@ -227,10 +184,7 @@
     });
     if (document.body) mo.observe(document.body, { childList: true, subtree: true });
     ['scroll', 'pointerdown'].forEach(function (type) {
-      window.addEventListener(type, function () {
-        if (type === 'scroll' && settings.liteMode) return;
-        queueScan();
-      }, { passive: true, capture: true });
+      window.addEventListener(type, queueScan, { passive: true, capture: true });
     });
   }
 

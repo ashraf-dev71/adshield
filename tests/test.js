@@ -92,13 +92,6 @@ ok('invisible iframe trap still killed', C.overlayScore(invisibleFrameTrap, fals
 const contentSrc = fs.readFileSync(path.join(root, 'content.js'), 'utf8');
 ok('cosmetic never hides YouTube skip container',
   !contentSrc.includes("'.ytp-ad-module'") && !contentSrc.includes("'.video-ads'"));
-ok('lite mode default off', C.DEFAULTS.liteMode === false);
-ok('lite tweaks present', contentSrc.includes('litePageTweaks') &&
-  contentSrc.includes("img.loading = 'lazy'"));
-ok('lite scan throttle 2000ms', contentSrc.includes('settings.liteMode ? 2000 : 700'));
-const injectSrc = fs.readFileSync(path.join(root, 'inject.js'), 'utf8');
-ok('lite YouTube 480p cap present', injectSrc.includes('setPlaybackQualityRange'));
-ok('lite backdrop blur off', contentSrc.includes('backdrop-filter:none'));
 
 /* ---- popup decisions: every toggle combination ---- */
 const S = Object.assign({}, C.DEFAULTS);
@@ -179,7 +172,6 @@ ok('every core domain has a DNR rule',
     innerWidth: 1280, innerHeight: 800,
     addEventListener: (t, fn) => { listeners['win:' + t] = fn; },
     dispatchEvent: () => true,
-    setInterval: () => 0, setTimeout: () => 0,
     open: () => 'REAL_WINDOW'
   };
   win.window = win; win.globalThis = win;

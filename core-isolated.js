@@ -11,7 +11,6 @@
     strictRedirect: true,   // block cross-site popups even on a real click
     cosmetic: true,         // hide visible ad slots / banners
     aggressive: false,      // lower overlay threshold, hide sticky banners
-    liteMode: false,        // old-PC mode: slower scans, lazy images, pause bg video
     whitelist: []           // hostnames where everything is off
   };
 

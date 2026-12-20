@@ -2,8 +2,7 @@
 
 var DEFAULTS = {
   enabled: true, overlayKiller: true, popupBlocker: true,
-  strictRedirect: true, cosmetic: true, aggressive: false,
-  liteMode: false, whitelist: []
+  strictRedirect: true, cosmetic: true, aggressive: false, whitelist: []
 };
 var TOGGLES = [
   ['enabled', 'AdShield on', 'Master switch, including network ad blocking.'],
@@ -14,8 +13,6 @@ var TOGGLES = [
   ['strictRedirect', 'Strict redirect mode',
    'Also blocks cross-site popups opened by a real click. Turn off if a login or payment popup breaks.'],
   ['cosmetic', 'Hide visible ads', 'Hides banners, ad slots and sponsored blocks.'],
-  ['liteMode', 'Lite mode (old PC)',
-   'For old/low-power PCs: slower background scans, lazy-load images, pause muted background videos. Protection stays on.'],
   ['aggressive', 'Aggressive mode',
    'Lower overlay threshold, sticky/floating ads, anti-adblock walls. May hide real dialogs on some sites.']
 ];
